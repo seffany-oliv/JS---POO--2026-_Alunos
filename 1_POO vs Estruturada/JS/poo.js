@@ -6,6 +6,55 @@
 
 // Digitar o código (Feito pelo Professor - AQUI)
 
+class cachorro {
+    #nome
+    #comida
+    #sono
+
+    //construtor (Executado automaticamente)
+    // quando criamos um objeto
+    //Eles recebe valores iniciais e salva
+    //dentro dos atrbutos
+
+    constructor(nome, comida, sono) {
+        this.#nome = nome;
+        this.#comida = comida;
+        this.#sono = sono;
+    }
+
+    //metodo comer
+    comer() {
+        this.#comida -= 1;
+    }
+
+    //metodo dormir
+    dormir() {
+        this.#sono = false;
+    }
+
+    //getter para poder acessar
+    getNome() {
+        return this.#nome;
+    }
+
+    getComida() {
+        return this.#comida;
+    }
+
+    getSono() {
+        return this.#sono;
+    }
+
+}
+
+//criando os objetos (instanciando a classe)
+const cachorro1 = new cachorro("Bob", 5, false);
+const cachorro2 = new cachorro("Luna", 8, true);
+
+//Usando metodos
+cachorro1.comer();
+cachorro2.dormir();
+
 
 
 
