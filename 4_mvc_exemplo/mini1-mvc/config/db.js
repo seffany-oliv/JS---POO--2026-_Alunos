@@ -33,4 +33,3 @@ const pool = mysql.createPool({
 
 // Exporta o pool com suporte a Promise (async/await)
 module.exports = pool.promise();
-```

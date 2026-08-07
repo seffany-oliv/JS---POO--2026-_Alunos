@@ -15,44 +15,33 @@
 
 const Item = require('../models/Item');
 
+
 class ItemController {
-    // ── listar(req, res) ──────────────────────────────────────
-    // Chamado por: GET /api/itens?busca=termo  
-    // ─────────────────────────────────────────────────────────
-    static async listar(req, res) {
-        try {   
-            //pergar o valor de "busca" da URL (?busca=...); se não existir, usar string vazia
-            const termo = req.query.busca || '';
 
-            const itens = termo
-                ?await Item.buscarPorNome(termo)
-                :await Item.buscarTodos();
-        }  catch (erro) {
-            console.error('Erro de busca de itens', erro);
-            res.status(500).json({ erro: 'Erro interno do servidor' }); 
-        }
-    }
-}
+  // ── listar(req, res) ──────────────────────────────────────
+  // Chamado por: GET /api/itens?busca=termo
+  // ─────────────────────────────────────────────────────────
+  static async listar(req, res) {
+    try {
 
-
-
-
-  // 6º Digitar o código (Feito pelo Professor - AQUI)
-
-
-
+      // Pega o valor de "busca" da URL (?busca=...); se não vier nenhum, usa string vazia
+      const termo = req.query.busca || '';
 
       // await pausa aqui até o banco responder
+      const itens = termo
+        ? await Item.buscarPorNome(termo)
+        : await Item.buscarTodos();
 
+      res.json(itens);
 
-
-    // 7º Digitar o código (Feito pelo Professor - AQUI)
-
-
-
+    } catch (erro) {
       // Qualquer erro do banco cai aqui
       // Em produção: logar o erro, não expor detalhes ao cliente
+      console.error('Erro ao buscar itens:', erro);
+      res.status(500).json({ erro: 'Erro interno do servidor' });
+    }
+  }
 
+}
 
-
-      // 8º Digitar o código (Feito pelo Professor - AQUI)
+module.exports = ItemController;

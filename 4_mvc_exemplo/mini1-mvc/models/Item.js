@@ -49,17 +49,23 @@
 //
 // O mysql2 substitui o ? de forma segura, escapando os valores.
 // ============================================================
+
 const pool = require('../config/db');
 
-class item{
-    //-buscarTodos() ------------------------------
-    // Retorna todos os itens da tabela.
-    // Equivalente a: SELECT * FROM itens
-    // ---------------------------------------------
-    static async buscarTodos() {
-        const [rows] = await pool.query('SELECT * FROM itens');
-        return rows;
-    }
+
+class Item {
+
+  // ── buscarTodos() ─────────────────────────────────────────
+  // Retorna todos os itens da tabela.
+  // Equivalente a: SELECT * FROM itens
+  // ─────────────────────────────────────────────────────────
+  static async buscarTodos() {
+
+    // pool.query retorna [rows, fields] — pegamos só rows
+    const [rows] = await pool.query('SELECT * FROM itens');
+    return rows;
+  }
+
 
   // ── buscarPorNome(termo) ──────────────────────────────────
   // Filtra itens pelo nome usando LIKE.
@@ -68,24 +74,18 @@ class item{
   //
   // Equivalente a: SELECT * FROM itens WHERE nome LIKE '%termo%'
   // ─────────────────────────────────────────────────────────
-    static async buscarPorNome(termo) {
-        const [rows] = await pool.query('SELECT * FROM itens WHERE nome LIKE ?', [`%${termo}%`]);
-        return rows;
-    }
-}
-
-module.exports = item;
-
-// 3º Digitar o código (Feito pelo Professor - AQUI)
-
-
-
+  
+  static async buscarPorNome(termo) {
 
     // O ? é substituído pelo valor do array de forma segura
+    const [rows] = await pool.query(
+      'SELECT * FROM itens WHERE nome LIKE ?',
+      [`%${termo}%`]
+    );
+    return rows;
+  }
 
 
+}
 
-
-
-
-// 4º Digitar o código (Feito pelo Professor - AQUI)
+module.exports = Item;
